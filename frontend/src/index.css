@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --color-onyx-900: #18181b;
+  --color-onyx-950: #111113;
+  --color-onyx-800: #2f2f37;
+  --color-onyx-700: #474752;
+  --color-onyx-600: #5f5f6d;
+  --color-onyx-400: #9292a0;
+  --color-onyx-200: #c8c8d0;
+  --color-onyx-100: #e4e4e7;
+  --color-onyx-50: #f1f1f3;
+
+  --color-graphite-950: #101113;
+  --color-graphite-900: #17181c;
+  --color-graphite-800: #2f3037;
+  --color-graphite-700: #464853;
+  --color-graphite-600: #5e606e;
+  --color-graphite-500: #75788a;
+  --color-graphite-300: #acaeb9;
+  --color-graphite-100: #e3e4e8;
+
+  --color-charcoal-950: #111113;
+  --color-charcoal-900: #18191b;
+  --color-charcoal-800: #313235;
+  --color-charcoal-700: #494a50;
+  --color-charcoal-600: #62636a;
+  --color-charcoal-400: #95969d;
+  --color-charcoal-200: #cacbce;
+  --color-charcoal-100: #e4e5e7;
+
+  --color-dim-grey-950: #111112;
+  --color-dim-grey-900: #19191a;
+  --color-dim-grey-800: #313235;
+  --color-dim-grey-700: #4a4b4f;
+  --color-dim-grey-50: #e6f0ff;
+  --color-dim-grey-500: #7c7d83;
+  --color-dim-grey-300: #b0b1b5;
+  --color-dim-grey-100: #e5e5e6;
+
+  --accent-blue: #4f8ef7;
+  --accent-purple: #7c3aed;
+  --accent-glow-blue: rgba(79, 142, 247, 0.18);
+  --accent-glow-purple: rgba(124, 58, 237, 0.15);
+
+  --font-primary: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --text-primary: var(--color-onyx-50);
+  --text-secondary: var(--color-onyx-400);
+  --text-muted: var(--color-graphite-500);
+  --text-placeholder: var(--color-charcoal-600);
+}
+
+* { 
+  font-family: var(--font-primary); 
+  box-sizing: border-box; 
+}
+
+body { 
+  margin: 0;
+  background: var(--color-onyx-950); 
+  color: var(--text-primary); 
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-onyx-950); }
+::-webkit-scrollbar-thumb { 
+  background: var(--color-charcoal-700); 
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-charcoal-600); }
+
+/* React Flow Theming */
+.react-flow__background { background-color: var(--color-onyx-950); }
+.react-flow__edge-path { stroke: var(--accent-blue); stroke-width: 2; }
+.react-flow__edge.selected .react-flow__edge-path { stroke: var(--accent-purple); }
+
+@keyframes edge-flow {
+  from { stroke-dashoffset: 9; }
+  to { stroke-dashoffset: 0; }
+}
+
+.react-flow__edge-path {
+  stroke-dasharray: 6 3;
+  animation: edge-flow 1.2s linear infinite;
+}
+
+.react-flow__controls {
+  background: var(--color-onyx-900) !important;
+  border: 1px solid var(--color-charcoal-700) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid var(--color-charcoal-700) !important;
+  fill: var(--text-primary) !important;
+  transition: all 0.2s !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--color-charcoal-800) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: var(--text-primary) !important;
+}
